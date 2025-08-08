@@ -1,0 +1,81 @@
+
+import { Link } from "react-router-dom";
+
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
+
+export interface Tool {
+    _id: string;
+    name: string;
+    category: ToolCategory;
+    description: string;
+    specifications: string[];
+    imageUrl: string;
+    status: ToolStatus;
+    location: string;
+    calibrationDate?: string;
+    maintenanceDate?: string;
+  }
+  export type ToolCategory = 
+  | "Control" 
+  | "PCB" 
+  | "Structure" 
+
+
+export type ToolStatus = "Available" | "rented" | "maintenance" ;
+interface ToolCardProps {
+  tool: Tool;
+}
+
+const ToolCard = ({ tool }: ToolCardProps) => {
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case "available":
+        return "bg-green-500";
+      case "rented":
+        return "bg-blue-500";
+      case "maintenance":
+        return "bg-orange-500";
+      default:
+        return "bg-gray-500";
+    }
+  };
+
+  return (
+    <Card className="overflow-hidden hover:shadow-md transition-shadow">
+   <div className="relative h-40 w-full bg-gray-200 flex items-center justify-center">
+  <img
+    src={tool.imageUrl || "/placeholder.svg"}
+    alt={tool.name}
+    className="max-h-full max-w-full object-contain"
+  />
+  <div className="absolute top-2 right-2">
+    <Badge className={`${getStatusColor(tool.status)} text-white`}>
+      {tool.status}
+    </Badge>
+  </div>
+</div>
+
+
+      <CardContent className="p-4">
+        <h3 className="text-lg font-semibold line-clamp-1">{tool.name}</h3>
+        <p className="text-sm text-gray-500 mb-2">{tool.category}</p>
+        <p className="text-sm line-clamp-2 text-gray-700 mb-2">{tool.description}</p>
+        {/* <p className="text-xs text-gray-500">Location: {tool.location}</p> */}
+      </CardContent>
+      <CardFooter className="p-4 pt-0 flex justify-between">
+        <Link 
+          to={`/tools/${tool._id}`}
+          className="text-primary text-sm font-medium hover:underline"
+        >
+          View Details
+        </Link>
+        <Badge variant="outline" className="text-xs">
+          ID: {tool._id}
+        </Badge>
+      </CardFooter>
+    </Card>
+  );
+};
+
+export default ToolCard;
