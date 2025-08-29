@@ -12,7 +12,7 @@ export default function AdminUserHistory() {
   const [users, setUsers] = useState<Users[]>([]);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const usersPerPage = 2;
+  const usersPerPage = 3;
 
   useEffect(() => {
     const loadUsers = async () => {
@@ -30,9 +30,14 @@ export default function AdminUserHistory() {
   }, []);
 
   //  Apply search
-  const filteredUsers = users.filter((user) =>
-    user.name.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+ // Apply search only if query exists
+const filteredUsers =
+  searchQuery.trim() === ""
+    ? []
+    : users.filter((user) =>
+        user.email.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+
 
   // 📦 Pagination logic
   const totalPages = Math.ceil(filteredUsers.length / usersPerPage);
