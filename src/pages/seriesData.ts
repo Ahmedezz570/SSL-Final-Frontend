@@ -12,6 +12,12 @@ export const seriesList = [
       { id: "v4", title: "الحلقة 2", youtubeUrl: "https://youtu.be/lF5eRSV4pYM?si=atBLvnZq5_fXG1ap" },
       { id: "v5", title: "video-1", youtubeUrl: "https://youtu.be/lF5eRSV4pYM?si=atBLvnZq5_fXG1ap" },
       { id: "v6", title: "الحلقة 2", youtubeUrl: "https://youtu.be/lF5eRSV4pYM?si=atBLvnZq5_fXG1ap" },
+      { id: "v6", title: "الحلقة 2", youtubeUrl: "https://youtu.be/lF5eRSV4pYM?si=atBLvnZq5_fXG1ap" },
+      { id: "v6", title: "الحلقة 2", youtubeUrl: "https://youtu.be/lF5eRSV4pYM?si=atBLvnZq5_fXG1ap" },
+      { id: "v6", title: "الحلقة 2", youtubeUrl: "https://youtu.be/lF5eRSV4pYM?si=atBLvnZq5_fXG1ap" },
+      { id: "v6", title: "الحلقة 2", youtubeUrl: "https://youtu.be/lF5eRSV4pYM?si=atBLvnZq5_fXG1ap" },
+      { id: "v6", title: "الحلقة 2", youtubeUrl: "https://youtu.be/lF5eRSV4pYM?si=atBLvnZq5_fXG1ap" },
+      { id: "v6", title: "الحلقة 2", youtubeUrl: "https://youtu.be/lF5eRSV4pYM?si=atBLvnZq5_fXG1ap" },
      
     ]
   },
