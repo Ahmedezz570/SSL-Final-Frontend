@@ -401,7 +401,7 @@ const [category, setCategory] = useState<string>("");
 
       {/* Pagination - responsive */}
       {totalPages > 1 && (
-        <div className="mt-6 flex justify-center">
+        <div className="mt-6 flex justify-center mb-60">
           <Pagination>
             <PaginationContent className="flex-wrap gap-1">
               <PaginationItem>

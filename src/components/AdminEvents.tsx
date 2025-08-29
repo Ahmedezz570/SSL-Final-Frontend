@@ -155,7 +155,7 @@ export default function AdminEvents() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 mb-60">
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold">Manage Events</h2>
         <Button onClick={handleAddEvent}>
