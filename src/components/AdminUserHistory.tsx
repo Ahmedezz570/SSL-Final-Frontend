@@ -12,7 +12,7 @@ export default function AdminUserHistory() {
   const [users, setUsers] = useState<Users[]>([]);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const usersPerPage = 3;
+  const usersPerPage = 2;
 
   useEffect(() => {
     const loadUsers = async () => {
@@ -54,7 +54,7 @@ export default function AdminUserHistory() {
 
       {/*  Display current page users */}
       {currentUsers.map((user) => ( 
-        <div key={user._id} className="mb-160">
+        <div key={user._id} className="mb-60">
           <h3 className="text-lg font-semibold mb-2 flex items-center gap-2">
             <div className="h-6 w-6 rounded-full bg-secondary flex items-center justify-center">
               <span className="text-xs">{user.name.charAt(0)}</span>
@@ -66,7 +66,7 @@ export default function AdminUserHistory() {
       ))}
 
       {/*  Pagination buttons */}
-      <div className="flex justify-between items-center pt-4 mb-60">
+      <div className="flex justify-between items-center  mb-60">
         <Button
           variant="outline"
           onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
