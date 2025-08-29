@@ -101,7 +101,7 @@ export default function ProfilePage() {
   const token = localStorage.getItem("token");
 
   try {
-    const response = await fetch(`http://localhost:3000/api/rent/return/${rental._id}`, {
+    const response = await fetch(`https://final-test-murex.vercel.app/api/rent/return/${rental._id}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -149,7 +149,7 @@ export default function ProfilePage() {
       userRole={user.role}
       userName={user.name}
     >
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-8 mb-60">
         <h1 className="text-3xl font-bold mb-8">My Profile</h1>
 
         <Tabs defaultValue="profile" value={activeTab} onValueChange={setActiveTab}>

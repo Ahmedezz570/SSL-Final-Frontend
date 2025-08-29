@@ -118,7 +118,11 @@ export default function Layout({
           <div className="flex items-center gap-2 font-semibold">
           <div
   className="cursor-pointer"
-  // onClick={() => navigate("/")}
+  onClick={() => {
+    if (userRole === "student") {
+      navigate("/");
+    }
+  }}
 >
   <img
     src="/LOGOO.png"
@@ -144,7 +148,7 @@ export default function Layout({
           <div className="flex-1"></div>
           
           <div className="flex items-center gap-2">
-            {isAuthenticated && (
+            {user && (
               <>
               <Button
                 variant="ghost"

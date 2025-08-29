@@ -225,7 +225,7 @@ const handleApproveRequest = async (request: RentalRequest) => {
       userRole={user?.role}
       userName={user?.name}
     >
-      <div className="flex flex-wrap gap-4 mb-6">
+      <div className="flex flex-wrap gap-4 mb-60">
 
         <div className="w-full sm:w-64">
           <Label>{t("Search Tool")}</Label>
