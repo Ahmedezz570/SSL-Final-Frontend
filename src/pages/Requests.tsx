@@ -225,7 +225,7 @@ const handleApproveRequest = async (request: RentalRequest) => {
       userRole={user?.role}
       userName={user?.name}
     >
-      <div className="flex flex-wrap gap-4 mb-60">
+      <div className="flex flex-wrap gap-4 mb-6">
 
         <div className="w-full sm:w-64">
           <Label>{t("Search Tool")}</Label>
@@ -270,7 +270,7 @@ const handleApproveRequest = async (request: RentalRequest) => {
           const requestUser = getUserById(request.userId);
 
           return (
-            <Card key={request._id}>
+            <Card key={request._id} className="mb-60">
               <CardHeader className="pb-3">
                 <div className="flex justify-between items-start">
                   <CardTitle className="text-base">

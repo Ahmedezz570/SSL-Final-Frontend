@@ -53,8 +53,8 @@ export default function AdminUserHistory() {
       />
 
       {/*  Display current page users */}
-      {currentUsers.map((user) => (
-        <div key={user._id}>
+      {currentUsers.map((user) => ( 
+        <div key={user._id} className="mb-160">
           <h3 className="text-lg font-semibold mb-2 flex items-center gap-2">
             <div className="h-6 w-6 rounded-full bg-secondary flex items-center justify-center">
               <span className="text-xs">{user.name.charAt(0)}</span>
@@ -66,7 +66,7 @@ export default function AdminUserHistory() {
       ))}
 
       {/*  Pagination buttons */}
-      <div className="flex justify-between items-center pt-4">
+      <div className="flex justify-between items-center pt-4 mb-60">
         <Button
           variant="outline"
           onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}

@@ -464,7 +464,7 @@ useEffect(() => {
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="mt-6 flex justify-center">
+        <div className="mt-6 flex justify-center mb-60">
           <Pagination>
             <PaginationContent>
               <PaginationItem>

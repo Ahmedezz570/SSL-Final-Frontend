@@ -231,7 +231,7 @@ const handleExcelUpload = async (event: React.ChangeEvent<HTMLInputElement>) => 
   
  const handleDeleteOne = async (id: string) => {
   try {
-    const res = await fetch(`http://localhost:3000/api/delete/${id}`, {
+    const res = await fetch(`https://final-test-murex.vercel.app/api/delete/${id}`, {
       method: 'DELETE',
     });
 
@@ -411,17 +411,17 @@ const [category, setCategory] = useState<string>("");
                 />
               </PaginationItem>
               
-              {Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
-                let page;
-                if (totalPages <= 7) {
-                  page = i + 1;
-                } else if (currentPage <= 4) {
-                  page = i + 1;
-                } else if (currentPage >= totalPages - 3) {
-                  page = totalPages - 6 + i;
-                } else {
-                  page = currentPage - 3 + i;
-                }
+             {Array.from({ length: Math.min(totalPages, 3) }, (_, i) => {
+  let page;
+  if (totalPages <= 3) {
+    page = i + 1;
+  } else if (currentPage <= 2) {
+    page = i + 1;
+  } else if (currentPage >= totalPages - 1) {
+    page = totalPages - 3 + i;
+  } else {
+    page = currentPage - 1 + i;
+  }
                 
                 return (
                   <PaginationItem key={page}>
