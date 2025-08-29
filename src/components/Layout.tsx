@@ -5,7 +5,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/contexts/AuthContext"; // Add useAuth
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { Lock, Unlock } from "lucide-react";
+import { Lock, Unlock ,Info} from "lucide-react";
 
 import { 
   Sun, 
@@ -104,6 +104,7 @@ export default function Layout({
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="flex h-14 items-center px-4 md:px-6">
+          
           <Button
             variant="ghost"
             size="icon"
@@ -126,11 +127,16 @@ export default function Layout({
   />
 </div>
  <span
-   className="hidden md:inline-block cursor-pointer no-underline hover:no-underline"
-  // onClick={() => navigate("/")}
+  className="hidden md:inline-block cursor-pointer no-underline hover:no-underline"
+  onClick={() => {
+    if (userRole === "student") {
+      navigate("/");
+    }
+  }}
 >
   {t("app.title")}
 </span>
+
 
 </div>
 
@@ -237,7 +243,7 @@ export default function Layout({
   );
   
   function renderSidebarContent(isAuthenticated: boolean, userRole: "student" | "admin") {
-    if (!isAuthenticated) {
+    if (!user) {
       return (
         <div className="flex flex-col gap-2 p-4">
           <Link to="/login">
@@ -258,6 +264,20 @@ export default function Layout({
       <div className="flex flex-col h-full">
         <div className="flex-1 overflow-auto py-2">
           <nav className="grid gap-1 px-2">
+          
+             {/* {userRole === "student" && (
+              <>
+              
+              <Link
+              to="/"
+              className="group flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium hover:bg-accent"
+            >
+              <Home className="h-5 w-5" />
+              <span>{t("Home")}</span>
+            </Link>
+                </>
+            )} */}
+
             <Link to="/dashboard" className="group flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium hover:bg-accent">
               <LayoutDashboard className="h-5 w-5" />
               <span>{t("dashboard.title")}</span>
@@ -270,6 +290,14 @@ export default function Layout({
               <ClipboardCheck className="h-5 w-5" />
               <span>{t("dashboard.requests")}</span>
             </Link>
+            <Link to="/materials" className="group flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium hover:bg-accent">
+               <Info className="h-5 w-5" />
+              <span>{t("Materials")}</span>
+            </Link>
+            {/* <Link to="/history-lab" className="group flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium hover:bg-accent">
+               <Info className="h-5 w-5" />
+              <span>{t("History")}</span>
+            </Link> */}
             {userRole === "student" && (
                <Link to="/profile" className="group flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium hover:bg-accent">
               <User className="h-5 w-5" />
@@ -299,7 +327,7 @@ export default function Layout({
             <User className="h-5 w-5" />
             <span className="text-sm font-medium">
               {/* {userRole === "admin" ? "Admin" : "cgvhgvh"} */}
-              {user.name}
+              {user?.name || "Guest"}
             </span>
           </div>
           <Link to="/logout">

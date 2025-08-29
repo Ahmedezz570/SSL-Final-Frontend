@@ -1,196 +1,134 @@
-
-import { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
-import { useLanguage } from "@/contexts/LanguageContext";
 import Layout from "@/components/Layout";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useNavigate } from "react-router-dom";
+import { seriesList } from "./seriesData";
+import { useState, useEffect } from "react";
+import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Play, FileText, Calendar, User } from "lucide-react";
-import { materials } from "@/data/dummyData";
-import Footer from "./Footer";
-import { ArrowLeft} from "lucide-react";
-import { useNavigate, useLocation, Link } from "react-router-dom";
+
 export default function Materials() {
   const { user } = useAuth();
-  const { t } = useLanguage();
-   const navigate = useNavigate();
-  const [selectedType, setSelectedType] = useState<string>("all");
+  const navigate = useNavigate();
 
-  const filteredMaterials = selectedType === "all" 
-    ? materials 
-    : materials.filter(material => material.type === selectedType);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [progressData, setProgressData] = useState({});
+  const itemsPerPage = 9;
+  
 
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { 
-      year: 'numeric', 
-      month: 'long', 
-      day: 'numeric' 
-    });
-  };
+ 
+useEffect(() => {
+  const data = {};
+  seriesList.forEach((series) => {
+    const savedProgress = JSON.parse(localStorage.getItem(`progress_${series.id}`) || "[]");
+    data[series.id] = savedProgress.length;
+  });
+  setProgressData(data);
+}, []);
 
-  const getYouTubeVideoId = (url: string) => {
-    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-    const match = url.match(regExp);
-    return (match && match[2].length === 11) ? match[2] : null;
-  };
 
-  const getTypeBadgeColor = (type: string) => {
-    switch(type) {
-      case 'video':
-        return 'bg-red-500 hover:bg-red-600';
-      case 'document':
-        return 'bg-blue-500 hover:bg-blue-600';
-      case 'tutorial':
-        return 'bg-green-500 hover:bg-green-600';
-      default:
-        return 'bg-gray-500 hover:bg-gray-600';
-    }
-  };
+  const filteredSeries = seriesList.filter(
+    (series) =>
+      series.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      series.description.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const totalPages = Math.ceil(filteredSeries.length / itemsPerPage);
+
+  const paginatedSeries = filteredSeries.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
 
   return (
-    <Layout 
-      isAuthenticated={!!user}
-      userRole={user?.role}
-      userName={user?.name}
-    >
-         <Button
-                  variant="outline"
-                  onClick={() => navigate('/')}
-                  className="mb-6"
-                >
-                  <ArrowLeft className="mr-2 h-4 w-4" />
-                  Back to Home
-                </Button>
+    <Layout isAuthenticated={true} userName={user?.name} userRole={user?.role}>
       <div className="container mx-auto px-4 py-8">
-         
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold tracking-tight mb-2">Learning Materials</h1>
-          <p className="text-muted-foreground text-lg">
-            Access educational content, tutorials, and resources for aerospace engineering.
-          </p>
+        <h1 className="text-3xl font-bold mb-6">Materials</h1>
+
+       
+        <div className="mb-6">
+          <Input
+            placeholder="Search for material..."
+            value={searchTerm}
+            onChange={(e) => {
+              setSearchTerm(e.target.value);
+              setCurrentPage(1);
+            }}
+          />
         </div>
 
-        <div className="flex flex-wrap gap-2 mb-8">
-          <Button
-            variant={selectedType === "all" ? "default" : "outline"}
-            onClick={() => setSelectedType("all")}
-          >
-            All Materials
-          </Button>
-          {/* <Button
-            variant={selectedType === "video" ? "default" : "outline"}
-            onClick={() => setSelectedType("video")}
-          >
-            Videos
-          </Button> */}
-          {/* <Button
-            variant={selectedType === "document" ? "default" : "outline"}
-            onClick={() => setSelectedType("document")}
-          >
-            Documents
-          </Button>
-          <Button
-            variant={selectedType === "tutorial" ? "default" : "outline"}
-            onClick={() => setSelectedType("tutorial")}
-          >
-            Tutorials
-          </Button> */}
-        </div>
-
-        {/* Materials Grid */}
+        
         <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-          {filteredMaterials.map((material) => (
-            <Card key={material.id} className="group overflow-hidden hover:shadow-lg transition-all duration-300">
-              {material.type === 'video' && (
-                <div className="relative h-48 overflow-hidden bg-gray-100">
-                  {material.youtubeUrl ? (
-                    <iframe
-                      src={`https://www.youtube.com/embed/${getYouTubeVideoId(material.youtubeUrl)}`}
-                      title={material.title}
-                      className="w-full h-full"
-                      frameBorder="0"
-                      allowFullScreen
-                    />
-                  ) : material.videoFile ? (
-                    <video
-                      src={material.videoFile}
-                      controls
-                      className="w-full h-full object-cover"
-                      poster={material.thumbnail}
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
-                      <Play className="w-16 h-16 text-gray-400" />
-                    </div>
-                  )}
-                  <Badge 
-                    className={`absolute top-3 right-3 ${getTypeBadgeColor(material.type)} text-white border-0`}
-                  >
-                    {material.type.charAt(0).toUpperCase() + material.type.slice(1)}
-                  </Badge>
-                </div>
-              )}
-              
-              {material.type !== 'video' && (
-                <div className="relative h-48 overflow-hidden bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center">
-                  <FileText className="w-16 h-16 text-blue-400" />
-                  <Badge 
-                    className={`absolute top-3 right-3 ${getTypeBadgeColor(material.type)} text-white border-0`}
-                  >
-                    {material.type.charAt(0).toUpperCase() + material.type.slice(1)}
-                  </Badge>
-                </div>
-              )}
+          {paginatedSeries.map((series) => {
+            const watched = progressData[series.id] || 0;
+            const total = series.videos.length;
+            const percentage = total > 0 ? Math.round((watched / total) * 100) : 0;
 
-              <CardHeader className="pb-3">
-                <CardTitle className="line-clamp-2 text-xl font-bold group-hover:text-primary transition-colors">
-                  {material.title}
-                </CardTitle>
-                <CardDescription className="line-clamp-3 text-base">
-                  {material.description}
-                </CardDescription>
-              </CardHeader>
+            return (
+              <Card
+                key={series.id}
+                className="group overflow-hidden hover:shadow-lg cursor-pointer"
+                onClick={() => navigate(`/series/${series.id}`)}
+              >
+    <div className="relative w-full h-72 rounded-lg overflow-hidden bg-black-200">
+  <img
+    src={series.videos[0]?.thumbnail || series.thumbnail}
+    alt={series.title}
+    className="w-full h-full object-contain"
+  />
+  <Badge className="absolute top-3 right-3 bg-red-500 text-white border-0">
+    {total} Videos
+  </Badge>
+</div>
 
-              <CardContent className="pt-0">
-                <div className="space-y-3">
-                  <div className="flex items-center text-sm text-muted-foreground">
-                    <Calendar className="mr-2 h-4 w-4 text-primary" />
-                    <span>{formatDate(material.createdAt)}</span>
-                  </div>
-                  {/* <div className="flex items-center text-sm text-muted-foreground">
-                    <User className="mr-2 h-4 w-4 text-primary" />
-                    <span>{material.author}</span>
-                  </div> */}
-                </div>
 
-                <div className="mt-6 pt-4 border-t">
-                  {material.fileUrl && (
-                    <Button asChild className="w-full">
-                      <a href={material.fileUrl} target="_blank" rel="noopener noreferrer">
-                        {material.type === 'video' ? 'Watch Video' : 'Download Material'}
-                      </a>
-                    </Button>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+
+
+                <CardHeader>
+                  <CardTitle className="line-clamp-2">{series.title}</CardTitle>
+                  <CardDescription className="line-clamp-3">{series.description}</CardDescription>
+
+                 
+                 
+                </CardHeader>
+              </Card>
+            );
+          })}
         </div>
 
-        {filteredMaterials.length === 0 && (
-          <div className="text-center py-16">
-            <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center">
-              <FileText className="w-8 h-8 text-gray-400" />
-            </div>
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">No Materials Found</h3>
-            <p className="text-gray-600 dark:text-gray-400">No materials match the selected filter.</p>
+        {/* Pagination */}
+        {totalPages > 1 && (
+          <div className="flex justify-center mt-6 space-x-2">
+            <Button
+              variant="outline"
+              disabled={currentPage === 1}
+              onClick={() => setCurrentPage((prev) => prev - 1)}
+            >
+              previous
+            </Button>
+
+            {Array.from({ length: totalPages }, (_, index) => (
+              <Button
+                key={index}
+                variant={currentPage === index + 1 ? "default" : "outline"}
+                onClick={() => setCurrentPage(index + 1)}
+              >
+                {index + 1}
+              </Button>
+            ))}
+
+            <Button
+              variant="outline"
+              disabled={currentPage === totalPages}
+              onClick={() => setCurrentPage((prev) => prev + 1)}
+            >
+              next
+            </Button>
           </div>
         )}
       </div>
-      
-      {/* <Footer /> */}
     </Layout>
   );
 }

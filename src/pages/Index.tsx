@@ -6,9 +6,13 @@ import { Info, History } from "lucide-react";
 import About from "./About";
 import Footer from "./Footer";
 import Events from "@/components/Events";
+import { useAuth } from "@/contexts/AuthContext";
 export default function Index() {
   const { t } = useLanguage();
+  const user = useAuth();
   const navigate = useNavigate();
+
+  console.log("User in Index:", user);
 
   return (
     <Layout>
@@ -25,19 +29,24 @@ export default function Index() {
                 Access and manage SST Lab equipments rentals for project and research at Aerospace department
               </p>
 
-              {/* Navigation Buttons */}
+             
               <div className="flex flex-col gap-2 min-[400px]:flex-row">
-                <Button onClick={() => navigate("/login")} variant="outline" size="lg">
+              
+                {!user?.user && (
+  <Button onClick={() => navigate("/login")} variant="outline" size="lg">
                   {t("auth.login")}
                 </Button>
+)}
+
+                
                 <Button onClick={() => navigate("/how-to-use")} variant="outline" size="lg">
                   <Info className="mr-2 h-4 w-4" />
                   How to Use
                 </Button>
-                <Button onClick={() => navigate("/materials")} variant="outline" size="lg">
+                {/* <Button onClick={() => navigate("/materials")} variant="outline" size="lg">
                   <Info className="mr-2 h-4 w-4" />
                   Marerial
-                </Button>
+                </Button> */}
                 <Button onClick={() => navigate("/history-lab")} variant="outline" size="lg">
                   <History className="mr-2 h-4 w-4" />
                   History

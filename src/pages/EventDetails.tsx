@@ -99,7 +99,7 @@ export default function EventDetails() {
 
           <div className="flex-1">
             <Card className="overflow-hidden">
-              <div className="relative bg-gray-200" style={{ height: "850px" }}>
+              <div className="relative bg-gray-200">
                 <img
                   src={event.imageUrl}
                   alt={event.title}

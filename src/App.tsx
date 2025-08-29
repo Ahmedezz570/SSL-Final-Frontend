@@ -28,6 +28,7 @@ import ForgotPassword from "./pages/ForgetPassword";
 import HistoryUser from "./pages/HistoryUser";
 import AdminUserHistoryPage from "./pages/AdminUserHistoryPage";
 import HistoryLab from "./pages/HistoryLab";
+import SeriesDetails from "./pages/SeriesDetails";
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -53,6 +54,7 @@ const App = () => (
                 <Route path="/forgot-password" element={<ForgotPassword />} />
                 <Route path="/history" element={<HistoryUser />} />
                 <Route path="/history-lab" element ={<HistoryLab/>}/>
+                <Route path="/series/:id" element={<SeriesDetails />} />
                
                 
                 {/* Uncomment if you want to enable equipment history page */}

@@ -73,53 +73,58 @@ export default function Events() {
           <div className="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto">
             {[...allEvents].reverse().map((event) => (
               <Card
-                key={event._id}
-                className="group overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm hover:scale-[1.02] hover:-translate-y-1"
-                onClick={() => handleEventClick(event._id)}
-              >
-                <div className="relative h-564 overflow-hidden">
-                  <img
-                    src={event.imageUrl}
-                    alt={event.title}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <Badge
-                    className={`absolute top-4 right-4 ${getEventTypeBadgeColor(event.type)} text-white border-0 shadow-lg transition-all duration-300`}
-                  >
-                    {event.type.charAt(0).toUpperCase() + event.type.slice(1)}
-                  </Badge>
-                </div>
+  key={event._id}
+  className="group flex flex-col h-[450px] overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm hover:scale-[1.02] hover:-translate-y-1"
+  onClick={() => handleEventClick(event._id)}
+>
+  {/* صورة بارتفاع ثابت */}
+  <div className="relative h-56 w-full overflow-hidden">
+    <img
+      src={event.imageUrl}
+      alt={event.title}
+      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+    />
+    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+    <Badge
+      className={`absolute top-4 right-4 ${getEventTypeBadgeColor(event.type)} text-white border-0 shadow-lg transition-all duration-300`}
+    >
+      {event.type.charAt(0).toUpperCase() + event.type.slice(1)}
+    </Badge>
+  </div>
 
-                <CardHeader className="pb-3">
-                  <CardTitle className="line-clamp-2 text-xl font-bold group-hover:text-primary transition-colors duration-300">
-                    {event.title}
-                  </CardTitle>
-                  <CardDescription className="line-clamp-1 text-base leading-relaxed">
-                    {event.description}
-                  </CardDescription>
-                </CardHeader>
+  {/* باقي محتوى الكارت */}
+  <div className="flex flex-col flex-1">
+    <CardHeader className="pb-3">
+      <CardTitle className="line-clamp-2 text-lg font-bold group-hover:text-primary transition-colors duration-300">
+        {event.title}
+      </CardTitle>
+      <CardDescription className="line-clamp-2 text-sm leading-relaxed">
+        {event.description}
+      </CardDescription>
+    </CardHeader>
 
-                <CardContent className="pt-0">
-                  <div className="space-y-3">
-                    <div className="flex items-center text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-300">
-                      <Calendar className="mr-3 h-4 w-4 text-primary" />
-                      <span className="font-medium">{formatDate(event.date)}</span>
-                    </div>
-                  </div>
+    <CardContent className="pt-0 mt-auto">
+      <div className="space-y-3">
+        <div className="flex items-center text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-300">
+          <Calendar className="mr-3 h-4 w-4 text-primary" />
+          <span className="font-medium">{formatDate(event.date)}</span>
+        </div>
+      </div>
 
-                  <div className="mt-6 pt-4 border-t border-gray-100 dark:border-gray-700">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium text-primary">Learn More</span>
-                      <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-300">
-                        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+      <div className="mt-6 pt-4 border-t border-gray-100 dark:border-gray-700">
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-medium text-primary">Learn More</span>
+          <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-300">
+            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </CardContent>
+  </div>
+</Card>
+
             ))}
           </div>
         </div>
