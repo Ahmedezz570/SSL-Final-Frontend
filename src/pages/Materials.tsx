@@ -60,7 +60,7 @@ useEffect(() => {
         </div>
 
         
-        <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mb-60">
           {paginatedSeries.map((series) => {
             const watched = progressData[series.id] || 0;
             const total = series.videos.length;
