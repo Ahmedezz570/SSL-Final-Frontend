@@ -155,7 +155,7 @@ export default function EquipmentPage() {
         ))}
       </div>
 
-      <div className="flex justify-center items-center mt-6 space-x-4 mb-10">
+      <div className="flex justify-center items-center mt-2 space-x-4 mb-18">
         <Button
           onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
           disabled={currentPage === 1}
