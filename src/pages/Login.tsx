@@ -62,7 +62,7 @@ const from = state?.from?.pathname || "/dashboard";
   useEffect(() => {
     const fetchStatus = async () => {
       try {
-        const res = await fetch("https://core-production-71d5.up.railway.app/api/auth/getLoginStatus");
+        const res = await fetch("https://final-test-murex.vercel.app/api/auth/getLoginStatus");
         const data = await res.json();
         setIsDisabled(data.isLoginDisabledForUser);
       } catch (err) {

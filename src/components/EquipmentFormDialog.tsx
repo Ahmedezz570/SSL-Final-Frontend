@@ -133,7 +133,7 @@ onSubmit: (data: Equipment | EquipmentFormData) => Promise<void> | void;
 
   const handleSubmit = async (values: EquipmentFormValues) => {
     try {
-      const res = await fetch("https://final-test-murex.vercel.app/api/addTool", {
+      const res = await fetch(`https://final-test-murex.vercel.app/api/update/${equipment._id}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

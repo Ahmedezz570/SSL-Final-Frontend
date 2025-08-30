@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 
 export default function Events() {
   const [allEvents, setAllEvents] = useState([]);
+  const [loading, setLoading] = useState(true);   
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -16,6 +17,9 @@ export default function Events() {
         setAllEvents(data);
       } catch (err) {
         console.error("Error fetching events:", err);
+      }
+      finally {
+        setLoading(false); 
       }
     };
 
@@ -71,13 +75,20 @@ export default function Events() {
           </div>
 
           <div className="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto">
-            {[...allEvents].reverse().map((event) => (
+             {loading
+            ? 
+              <div className="flex justify-center items-center col-span-3 py-20">
+      
+      <div className="h-12 w-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+    </div>
+            :
+            [...allEvents].reverse().map((event) => (
               <Card
   key={event._id}
   className="group flex flex-col h-[450px] overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm hover:scale-[1.02] hover:-translate-y-1"
   onClick={() => handleEventClick(event._id)}
 >
-  {/* صورة بارتفاع ثابت */}
+
   <div className="relative h-56 w-full overflow-hidden">
     <img
       src={event.imageUrl}
@@ -92,7 +103,7 @@ export default function Events() {
     </Badge>
   </div>
 
-  {/* باقي محتوى الكارت */}
+  
   <div className="flex flex-col flex-1">
     <CardHeader className="pb-3">
       <CardTitle className="line-clamp-2 text-lg font-bold group-hover:text-primary transition-colors duration-300">
@@ -125,7 +136,7 @@ export default function Events() {
   </div>
 </Card>
 
-            ))}
+          ))}
           </div>
         </div>
       </section>

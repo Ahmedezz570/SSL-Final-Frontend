@@ -20,11 +20,16 @@ export default function EquipmentPage() {
   const [currentPage, setCurrentPage] = useState(1);
 
 
-  useEffect(() => {
+    useEffect(() => {
     const fetchRecentTools = async () => {
-      const data = await fetchAllTools();
-      setEquipmentList(data);
-      setLoadingRecent(false);
+      try {
+        const data = await fetchAllTools();
+        setEquipmentList(data);
+      } catch (err) {
+        console.error("Error fetching tools:", err);
+      } finally {
+        setLoadingRecent(false);
+      }
     };
 
     fetchRecentTools();
@@ -96,7 +101,15 @@ export default function EquipmentPage() {
                focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
       </div>
+     
+      
 
+       {loadingRecent ? (
+        <div className="flex justify-center items-center h-[50vh]">
+          <div className="h-12 w-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+        </div>
+      ) : (
+        <>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
 
@@ -140,6 +153,8 @@ export default function EquipmentPage() {
           </Card>
         ))}
       </div>
+      </> 
+      )}
 
 
 
