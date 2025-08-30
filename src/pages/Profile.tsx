@@ -42,7 +42,7 @@ export default function ProfilePage() {
     };
     const fetchEquipments = async () => {
       try {
-        const response = await fetch('https://final-test-murex.vercel.app/api/tools/all');
+        const response = await fetch('https://final-test-murex.vercel.app/api/allTools');
         if (!response.ok) throw new Error('Failed to fetch equipments');
         const data = await response.json();
         setEquipments(data);
@@ -149,7 +149,7 @@ export default function ProfilePage() {
       userRole={user.role}
       userName={user.name}
     >
-      <div className="container mx-auto px-4 py-8 mb-60">
+      <div className="container mx-auto px-4 py-8">
         <h1 className="text-3xl font-bold mb-8">My Profile</h1>
 
         <Tabs defaultValue="profile" value={activeTab} onValueChange={setActiveTab}>
@@ -204,7 +204,7 @@ export default function ProfilePage() {
                         <Package className="h-5 w-5 text-gray-400 mr-3 mt-0.5" />
                         <div>
                           <p className="font-medium">Active Rentals</p>
-                          <p className="text-gray-600">{user.name ? user.name.charAt(0).toUpperCase() : "U"} tools</p>
+                          <p className="text-gray-600">{filterForUser.length} tools</p>
                         </div>
                       </div>
                     </div>
@@ -439,8 +439,15 @@ export default function ProfilePage() {
                               </div>
 
                               <div className="mt-2 text-sm">
-                                <p><span className="text-gray-500">Checkout Date:</span> {rental.startDate}</p>
-                                <p><span className="text-gray-500">Returned Date:</span> {rental.expectedReturnDate}</p>
+                                <p>
+  <span className="text-gray-500">Checkout Date:</span>{" "}
+  {new Date(rental.startDate).toLocaleDateString()}
+</p>
+<p>
+  <span className="text-gray-500">Returned Date:</span>{" "}
+  {new Date(rental.returnDate).toLocaleDateString()}
+</p>
+
                                 <p className="mt-2 text-gray-700">{rental.reason}</p>
                               </div>
                             </div>

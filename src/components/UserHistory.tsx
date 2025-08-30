@@ -49,7 +49,7 @@ export default function UserHistory({ userId }: UserHistoryProps) {
           throw new Error('Failed to fetch users');
         }
         const data = await response.json();
-        // console.log(data);
+        console.log(data);
         setRequests(data);
 
       } catch (error) {
@@ -218,7 +218,7 @@ export default function UserHistory({ userId }: UserHistoryProps) {
                 <TableRow>
                   <TableHead>{t("Name")}</TableHead>
                   <TableHead>{t("StartDate")}</TableHead>
-                  <TableHead>{t("EndDate")}</TableHead>
+                  <TableHead>{t("ReturnDate")}</TableHead>
                   <TableHead>{t("Status")}</TableHead>
                   <TableHead>{t("Actions")}</TableHead>
                 </TableRow>
@@ -252,7 +252,7 @@ export default function UserHistory({ userId }: UserHistoryProps) {
                         <div className="flex items-center gap-2">
                           <Calendar className="h-4 w-4" />
                           <span className={isEquipmentOverdue ? 'text-red-500 font-medium' : ''}>
-                            {new Date(request.expectedReturnDate).toLocaleDateString(
+                            {new Date(request.returnDate).toLocaleDateString(
                               language === 'ar' ? 'ar-EG' : 'en-US'
                             )}
                           </span>

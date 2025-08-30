@@ -134,7 +134,7 @@ onSubmit: (data: Equipment | EquipmentFormData) => Promise<void> | void;
   const handleSubmit = async (values: EquipmentFormValues) => {
     try {
       const res = await fetch(`https://final-test-murex.vercel.app/api/update/${equipment._id}`, {
-        method: "POST",
+        method: "PUT",
         headers: {
           "Content-Type": "application/json",
 
@@ -287,9 +287,9 @@ onSubmit: (data: Equipment | EquipmentFormData) => Promise<void> | void;
                       className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm file:border-0 file:bg-transparent file:text-sm file:font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                       {...field}
                     >
-                      <option value="Available">{t("Available")}</option>
-                      <option value="In Use">{t("In Use")}</option>
-                      <option value="Maintenance">{t("Maintenance")}</option>
+                       <option value="available">{t("Available")}</option>
+                      <option value="rented">{t("Rented")}</option>
+                      <option value="maintenance">{t("Maintenance")}</option>
                     </select>
                   </FormControl>
                   <FormMessage />
